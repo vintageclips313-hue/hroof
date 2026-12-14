@@ -1,0 +1,6 @@
+{
+  "name": "مسابقة الحروف",
+  "description": "لوحة مسابقة الحروف العربية التفاعلية على طاولة خشبية ثلاثية الأبعاد مع أنماط مخصصة ووضع البث المباشر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

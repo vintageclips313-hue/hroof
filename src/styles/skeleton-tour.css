@@ -1,0 +1,316 @@
+/* Interactive Floating Spotlight Button Tour */
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  pointer-events: auto;
+}
+
+.tour-scrim {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+}
+
+.tour-spotlight {
+  position: fixed;
+  border-radius: 16px;
+  border: 2.5px solid #f4b64b;
+  box-shadow:
+    0 0 0 9999px rgba(12, 14, 24, 0.56),
+    0 0 0 4px rgba(244, 182, 75, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  z-index: 261;
+}
+
+.tour-popover {
+  position: fixed;
+  z-index: 262;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--panel-hi);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: top .22s cubic-bezier(.22, 1, .36, 1), left .22s cubic-bezier(.22, 1, .36, 1);
+}
+
+.tour-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.tour-arrow.top {
+  top: -7px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.tour-arrow.bottom {
+  bottom: -7px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.tour-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tour-step-count {
+  font-size: .76rem;
+  font-weight: 800;
+  color: var(--btn-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.tour-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-surface-border);
+  background: var(--btn-surface);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.tour-popover h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.tour-popover p {
+  margin: 0;
+  font-size: .83rem;
+  line-height: 1.6;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.tour-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  border: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--fg) 20%, transparent);
+  cursor: pointer;
+  transition: width .18s, background .18s;
+}
+
+.tour-dot.on {
+  width: 20px;
+  background: var(--btn-bg);
+}
+
+.tour-pop-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* Slow & Offline Skeleton Page */
+@keyframes skelShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skel-block {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fg) 8%, transparent) 25%,
+    color-mix(in srgb, var(--surface) 88%, transparent) 50%,
+    color-mix(in srgb, var(--fg) 8%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: skelShimmer 1.5s infinite linear;
+  border-radius: 10px;
+}
+
+.skel-circle {
+  border-radius: 50%;
+}
+
+.skel-logo {
+  width: 4.1rem;
+  height: 4.1rem;
+  flex: none;
+}
+
+.skel-title {
+  width: 120px;
+  height: 20px;
+}
+
+.skel-sub {
+  width: 84px;
+  height: 12px;
+  margin-top: 4px;
+}
+
+.skel-win {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--r-btn);
+}
+
+.skel-wood {
+  position: relative;
+}
+
+.skel-cell {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.skel-disc {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+}
+
+.skel-ctl {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-btn);
+}
+
+.skel-slow-banner {
+  margin-top: 12px;
+  text-align: center;
+  font-size: .84rem;
+  font-weight: 800;
+  color: var(--fg);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-inner);
+  padding: 7px 14px;
+}
+
+.skel-offline-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.skel-offline-card {
+  width: min(100%, 24rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+  padding: 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .24);
+}
+
+.skel-offline-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn) 28%, transparent);
+  color: var(--warn);
+  display: grid;
+  place-items: center;
+}
+
+.skel-offline-card h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.skel-offline-card p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.65;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.skel-offline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  margin-top: 4px;
+}
+
+canvas.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.offline-pill-banner {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  inset-inline-start: 14px;
+  z-index: 160;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--warn);
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+  font-size: .78rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .hdr-win-btn,
+  .rem-ring-prog,
+  button.ctl,
+  .opt-btn,
+  .logo-btn,
+  .has-tip::after {
+    transition: none;
+  }
+
+  .skel-block {
+    animation: none;
+  }
+}

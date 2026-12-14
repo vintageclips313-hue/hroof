@@ -1,0 +1,537 @@
+/* Unified Architectural Header & Medallion Logo */
+header.stage-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 14px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-panel);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow), inset 0 1px 0 var(--panel-hi);
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-inline-end: auto;
+  min-width: 0;
+}
+
+.logo-btn {
+  position: relative;
+  width: 4.1rem;
+  height: 4.1rem;
+  padding: 3px;
+  border: 1.5px solid var(--frame-inlay);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  flex: none;
+  box-shadow:
+    0 6px 16px rgba(25, 10, 30, .2),
+    0 2px 4px rgba(25, 10, 30, .12),
+    inset 0 1px 1px var(--panel-hi);
+  transition: transform .22s cubic-bezier(.22, .9, .3, 1), box-shadow .22s, border-color .22s;
+  overflow: visible;
+}
+
+.logo-btn:hover {
+  transform: scale(1.05) translateY(-1px);
+  border-color: var(--btn-bg);
+}
+
+.logo-btn:active {
+  transform: scale(.96);
+}
+
+.logo-btn.locked {
+  cursor: default;
+}
+
+.logo-btn.locked:hover,
+.logo-btn.locked:active {
+  transform: none;
+  border-color: var(--frame-inlay);
+}
+
+.logo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+
+.logo-btn svg.logo-svg,
+.logo-btn img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .26) 0%, transparent 48%, rgba(0, 0, 0, .08) 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .65), inset 0 -2px 4px rgba(20, 10, 25, .18);
+}
+
+.logo-edit-badge {
+  position: absolute;
+  bottom: -2px;
+  inset-inline-end: -2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1.5px solid var(--surface);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .26);
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity .18s, transform .2s cubic-bezier(.22, .9, .3, 1);
+  pointer-events: none;
+}
+
+.logo-btn:not(.locked):hover .logo-edit-badge,
+.logo-btn:not(.locked):focus-visible .logo-edit-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.brand-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-text h1 {
+  font-family: var(--title-font);
+  font-size: var(--title-size);
+  color: var(--title-color, var(--fg));
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.brand-text span {
+  display: block;
+  font-family: var(--sub-font);
+  font-size: var(--sub-size);
+  color: var(--sub-color, var(--muted));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Four Unified Header Windows */
+.hdr-win {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--r-btn);
+  background: var(--btn-surface);
+  border: 1px solid var(--btn-surface-border);
+  box-shadow: var(--btn-surface-shadow), inset 0 1px 0 var(--panel-hi);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: none;
+  color: var(--fg);
+}
+
+.hdr-win-btn {
+  cursor: pointer;
+  font-family: var(--f-ui);
+  touch-action: manipulation;
+  transition: transform .16s cubic-bezier(.22, .9, .3, 1), border-color .2s, box-shadow .18s;
+}
+
+.hdr-win-btn:hover {
+  border-color: var(--btn-bg);
+  transform: translateY(-1.5px);
+}
+
+.hdr-win-btn:active {
+  transform: translateY(1px) scale(.97);
+}
+
+.hdr-win-btn.is-playing {
+  border-color: var(--btn-bg);
+  color: var(--btn-bg);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--btn-bg) 22%, transparent), var(--btn-surface-shadow);
+}
+
+.hdr-win-btn.is-playing::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.hdr-win-btn:focus-visible,
+button.ctl:focus-visible,
+.logo-btn:focus-visible {
+  outline: 2.5px solid var(--btn-bg);
+  outline-offset: 2px;
+}
+
+/* Window 1: Remaining Letters Circular Gauge */
+.rem-ring-wrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+
+.rem-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.rem-ring-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--fg) 13%, transparent);
+  stroke-width: 3.4;
+}
+
+.rem-ring-prog {
+  fill: none;
+  stroke: var(--btn-bg);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .36s cubic-bezier(.22, .9, .3, 1);
+}
+
+.rem-ring-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Window 2: Last Removed Letter (Disc Only, No Text) */
+.last-win .big {
+  position: relative;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-board);
+  font-weight: 700;
+  font-size: 1.32rem;
+  line-height: 1;
+  color: var(--d-fg, var(--disc-fg));
+  background:
+    radial-gradient(ellipse 68% 44% at 34% 18%, rgba(255, 255, 255, .36) 0%, transparent 65%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .03) 0 1.5px, transparent 1.5px 3.5px, rgba(0, 0, 0, .05) 3.5px 4.5px),
+    radial-gradient(circle at 32% 26%, var(--d-rim, var(--disc-rim)) 0%, var(--d-face, var(--disc-face)) 42%, var(--d-deep, var(--disc-deep)) 88%, var(--d-edge, var(--disc-edge)) 100%);
+  box-shadow:
+    0 2.5px 0 var(--d-edge, var(--disc-edge)),
+    0 5px 9px rgba(10, 12, 24, .32),
+    inset 0 2px 3px rgba(255, 255, 255, .55),
+    inset 0 -3px 5px rgba(0, 0, 0, .42);
+  text-shadow: 0 -1.2px 0.5px rgba(0, 0, 0, .62), 0 1.1px 0 rgba(255, 255, 255, .42);
+}
+
+.last-win .big::before {
+  content: "";
+  position: absolute;
+  inset: 12.5%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 64% 68%, rgba(255, 255, 255, .14) 0%, rgba(0, 0, 0, .24) 100%);
+  box-shadow: inset 0 2.5px 4.5px rgba(0, 0, 0, .45), inset 0 -1.5px 2.5px rgba(255, 255, 255, .32);
+}
+
+.last-win .big.empty {
+  background: rgba(120, 120, 130, .14);
+  color: var(--muted);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, .18), inset 0 -1px 2px rgba(255, 255, 255, .3);
+  text-shadow: none;
+}
+
+.last-win .big.empty::before {
+  display: none;
+}
+
+/* Unified Docked Controls Tray */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 9px 11px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-panel);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow), inset 0 1px 0 var(--panel-hi);
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+button.ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--f-ui);
+  font-weight: 800;
+  font-size: .9rem;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--r-btn);
+  cursor: pointer;
+  border: 1px solid var(--btn-surface-border);
+  background: var(--btn-surface);
+  color: var(--fg);
+  box-shadow: var(--btn-surface-shadow), inset 0 1px 0 var(--panel-hi);
+  touch-action: manipulation;
+  transition: transform .15s cubic-bezier(.22, .9, .3, 1), border-color .18s, opacity .18s, box-shadow .18s;
+}
+
+button.ctl.ctl-icon {
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+}
+
+button.ctl:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  border-color: var(--btn-bg);
+}
+
+button.ctl:active:not(:disabled) {
+  transform: translateY(1px) scale(.97);
+}
+
+button.ctl.main {
+  background: linear-gradient(180deg, var(--btn-bg) 0%, color-mix(in srgb, var(--btn-bg) 82%, #000) 100%);
+  color: var(--btn-fg);
+  border-color: var(--btn-edge);
+  box-shadow: 0 2px 0 var(--btn-edge), 0 6px 14px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+
+button.ctl.main:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+button.ctl:disabled {
+  opacity: .42;
+  cursor: default;
+  box-shadow: none;
+}
+
+button.ctl.armed {
+  border-color: var(--warn);
+  color: var(--warn);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 22%, transparent);
+}
+
+button.ctl[hidden] {
+  display: none !important;
+}
+
+/* Instant Styled Tooltips for Main Page Controls */
+.has-tip {
+  position: relative;
+}
+
+.has-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--fg);
+  color: var(--surface);
+  font-family: var(--f-ui);
+  font-size: .74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .24);
+  transition: opacity .15s ease, transform .15s ease;
+  z-index: 40;
+}
+
+.stage-header .has-tip::after {
+  bottom: auto;
+  top: calc(100% + 9px);
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.has-tip:hover::after,
+.has-tip:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Stage Mode & Portrait 9:16 Mode */
+body.stage {
+  padding-block: 12px 16px;
+}
+
+body.stage .extra-btn {
+  display: none;
+}
+
+body.stage .wood {
+  width: min(100%, calc((100dvh - 11.5rem) * .8889 + 2 * clamp(14px, 3.4vw, 24px)));
+}
+
+body.stage header.stage-header {
+  justify-content: space-between;
+}
+
+body.portrait-stream {
+  padding: 10px;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+body.portrait-stream .wrap {
+  width: min(100%, 420px);
+  min-height: min(96dvh, 760px);
+  border: 2px dashed var(--line);
+  border-radius: 24px;
+  padding: 14px 12px 116px;
+  background-color: var(--page-bg, var(--bg));
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .24);
+  gap: 12px;
+  position: relative;
+}
+
+body.portrait-stream .extra-btn {
+  display: none;
+}
+
+body.portrait-stream header.stage-header {
+  padding: 8px 10px;
+  gap: 8px;
+}
+
+body.portrait-stream .logo-btn {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+body.portrait-stream .brand-text h1 {
+  font-size: min(var(--title-size), 1.35rem);
+}
+
+body.portrait-stream .header-actions {
+  gap: 6px;
+}
+
+body.portrait-stream .hdr-win {
+  width: 42px;
+  height: 42px;
+}
+
+body.portrait-stream .rem-ring-wrap {
+  width: 34px;
+  height: 34px;
+}
+
+body.portrait-stream .rem-ring-num {
+  font-size: .74rem;
+}
+
+body.portrait-stream .last-win .big {
+  width: 2.05rem;
+  height: 2.05rem;
+  font-size: 1.15rem;
+}
+
+body.portrait-stream .wood {
+  width: 100%;
+  padding: 10px;
+}
+
+body.portrait-stream .controls {
+  position: absolute;
+  bottom: 16px;
+  inset-inline: 12px;
+  width: auto;
+  gap: 7px;
+  padding: 7px 9px;
+}
+
+body.portrait-stream button.ctl {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: .82rem;
+}
+
+body.portrait-stream button.ctl.ctl-icon {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+}
+
+.live-note {
+  display: none;
+}
+
+body.portrait-stream .live-note {
+  display: block;
+  text-align: center;
+  font-size: .74rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 600px) {
+  body.portrait-stream .wrap {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 6px;
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1e8ec" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="حروف" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>كون كلماتك — الفعالية الأولى</title>
+    <meta name="description" content="لوحة مسابقة الحروف العربية التفاعلية على طاولة خشبية ثلاثية الأبعاد مع أنماط مخصصة ووضع البث المباشر." />
+    <meta property="og:title" content="كون كلماتك — الفعالية الأولى" />
+    <meta property="og:description" content="لوحة مسابقة الحروف العربية التفاعلية على طاولة خشبية ثلاثية الأبعاد مع أنماط مخصصة ووضع البث المباشر." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&display=swap" />
+    <style>
+      @keyframes bootShim {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      .boot-skel-wrap {
+        max-width: 49rem;
+        margin: 18px auto 32px;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      }
+      .boot-skel-bar {
+        background: linear-gradient(90deg, rgba(120,62,122,0.08) 25%, rgba(255,255,255,0.75) 50%, rgba(120,62,122,0.08) 75%);
+        background-size: 200% 100%;
+        animation: bootShim 1.5s infinite linear;
+        border-radius: 10px;
+      }
+      .boot-skel-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 18px;
+        background: rgba(255,251,253,0.88);
+        border: 1px solid rgba(120,62,122,0.16);
+      }
+      .boot-skel-hero {
+        padding: 36px 24px;
+        border-radius: 22px;
+        background: rgba(255,251,253,0.9);
+        border: 1px solid rgba(120,62,122,0.16);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+    </style>
+  </head>
+  <body style="margin:0;background:#f1e8ec;direction:rtl;">
+    <div id="root">
+      <div class="boot-skel-wrap" aria-busy="true" aria-label="جاري تحميل التطبيق">
+        <div class="boot-skel-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="boot-skel-bar" style="width:60px;height:60px;border-radius:50%;"></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="boot-skel-bar" style="width:130px;height:20px;"></div>
+              <div class="boot-skel-bar" style="width:90px;height:13px;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <div class="boot-skel-bar" style="width:46px;height:46px;border-radius:13px;"></div>
+            <div class="boot-skel-bar" style="width:46px;height:46px;border-radius:13px;"></div>
+            <div class="boot-skel-bar" style="width:46px;height:46px;border-radius:13px;"></div>
+            <div class="boot-skel-bar" style="width:46px;height:46px;border-radius:13px;"></div>
+          </div>
+        </div>
+        <div class="boot-skel-hero">
+          <div class="boot-skel-bar" style="width:104px;height:104px;border-radius:50%;"></div>
+          <div class="boot-skel-bar" style="width:200px;height:28px;"></div>
+          <div class="boot-skel-bar" style="width:280px;height:16px;"></div>
+          <div class="boot-skel-bar" style="width:240px;height:16px;"></div>
+          <div style="display:flex;gap:10px;margin-top:8px;">
+            <div class="boot-skel-bar" style="width:140px;height:46px;border-radius:13px;"></div>
+            <div class="boot-skel-bar" style="width:140px;height:46px;border-radius:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
